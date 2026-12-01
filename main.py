@@ -12,14 +12,16 @@ from __future__ import annotations
 import os
 
 ENTRY = (
-    "Garlic bread is just a crutch for people who can't commit to a real "
-    "side dish."
+    "Garlic is a vegetable that ruins more meals than it saves, and the "
+    "people who fry it in everything are just masking bad cooking with a "
+    "smell."
 )
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+    out_dir = "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
 
 
