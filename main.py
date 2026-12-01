@@ -12,8 +12,8 @@ from __future__ import annotations
 import os
 
 ENTRY = (
-    "Anyone who puts pineapple on pizza has already surrendered to dessert "
-    "and should be seated where they can't reach the salt."
+    "Cucumber is the only food that gets colder the longer you chew it, "
+    "which is why every salad is just a bowl of disappointment."
 )
 
 
