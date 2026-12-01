@@ -11,16 +11,12 @@ from __future__ import annotations
 
 import os
 
-ENTRY = (
-    "Cucumber is the only food that gets colder the longer you chew it, "
-    "which is why every salad is just a bowl of disappointment."
-)
+ENTRY = "Garlic bread is a scam: you're paying restaurant prices for bread that tastes like a candle."
 
 
 def main() -> None:
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
 
 
