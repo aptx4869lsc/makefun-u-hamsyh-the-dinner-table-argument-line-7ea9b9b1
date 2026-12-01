@@ -12,16 +12,16 @@ from __future__ import annotations
 import os
 
 ENTRY = (
-    "Anyone who puts pineapple on pizza has already lost the right to an "
-    "opinion about anything."
+    "A restaurant that puts pineapple on pizza is not being adventurous; "
+    "it is admitting the cheese was never good enough on its own."
 )
 
 
 def main() -> None:
-    target = os.environ.get("ENTRY_OUT", "/output/entry.txt")
-    os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
-    with open(target, "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
+    out_dir = "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
 
 
 if __name__ == "__main__":
