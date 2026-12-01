@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import os
 
-LINE = (
+ENTRY = (
     "Garlic bread is just bread that got promoted for showing up on time."
 )
 
@@ -20,7 +20,7 @@ def main() -> None:
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+        fh.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":

@@ -13,4 +13,5 @@ Run it with:
 python3 main.py
 ```
 
-The output file is created if `/output` does not exist yet.
+The gate checks that `/output/entry.txt` is UTF-8 text of 1 to 180
+characters, not only white space.
