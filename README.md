@@ -13,4 +13,5 @@ Run it with:
 python3 main.py
 ```
 
-Only the Python standard library is used; no third-party dependencies.
+The program is deterministic: the same run always writes the same bytes.
+It uses only the Python standard library and needs no network access.

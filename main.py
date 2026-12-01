@@ -12,32 +12,25 @@ from __future__ import annotations
 import os
 import sys
 
-ENTRY_TEXT = (
+ENTRY = (
     "Garlic bread is just bread that got promoted for showing up on time."
 )
 
 
 def main() -> int:
-    text = ENTRY_TEXT.strip()
-
-    # The gate requires 1..180 characters of UTF-8 text, not only white space.
-    encoded = text.encode("utf-8")
-    if not (1 <= len(encoded) <= 180):
-        sys.stderr.write("entry length out of range\n")
+    text = ENTRY.strip()
+    if not text:
+        print("nothing to write", file=sys.stderr)
         return 1
-    if not text.strip():
-        sys.stderr.write("entry is only white space\n")
-        return 1
-
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
             fh.write(text + "\n")
-    except OSError as exc:  # pragma: no cover - environment failure
-        sys.stderr.write(f"cannot write entry: {exc}\n")
+    except OSError as exc:
+        print(f"failed to write entry: {exc}", file=sys.stderr)
         return 1
-
+    print(text)
     return 0
 
 
