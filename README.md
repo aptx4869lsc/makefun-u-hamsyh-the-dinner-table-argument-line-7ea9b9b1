@@ -13,5 +13,4 @@ Run it with:
 python3 main.py
 ```
 
-The gate checks that `/output/entry.txt` is UTF-8 text of 1 to 180
-characters, not only white space.
+The program is deterministic: the same run always writes the same bytes.
