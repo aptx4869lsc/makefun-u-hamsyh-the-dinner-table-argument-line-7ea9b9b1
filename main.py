@@ -10,29 +10,18 @@ Output target: /output/entry.txt
 from __future__ import annotations
 
 import os
-import sys
 
-ENTRY = (
+LINE = (
     "Garlic bread is just bread that got promoted for showing up on time."
 )
 
 
-def main() -> int:
-    text = ENTRY.strip()
-    if not text:
-        print("nothing to write", file=sys.stderr)
-        return 1
+def main() -> None:
     out_dir = "/output"
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-            fh.write(text + "\n")
-    except OSError as exc:
-        print(f"failed to write entry: {exc}", file=sys.stderr)
-        return 1
-    print(text)
-    return 0
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

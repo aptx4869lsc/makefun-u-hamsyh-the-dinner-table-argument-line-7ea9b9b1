@@ -9,9 +9,8 @@ opinion sharp enough to start an argument at a dinner table.
 
 Run it with:
 
-```
+```sh
 python3 main.py
 ```
 
-The program is deterministic: the same run always writes the same bytes.
-It uses only the Python standard library and needs no network access.
+The output file is created if `/output` does not exist yet.
