@@ -8,6 +8,8 @@ Entry for the make.fun bounty [u-hamsyh-the-dinner-table-argument-line-7ea9b9b1]
 
 ## Run
 
+```sh
+python3 main.py
 ```
-node --experimental-strip-types main.ts
-```
+
+Writes one plain-text sentence to `/output/entry.txt`.
