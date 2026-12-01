@@ -11,13 +11,17 @@ from __future__ import annotations
 
 import os
 
-ENTRY = "Garlic bread is a scam: you're paying restaurant prices for bread that tastes like a candle."
+ENTRY = (
+    "Anyone who puts pineapple on pizza has already lost the right to an "
+    "opinion about anything."
+)
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+    target = os.environ.get("ENTRY_OUT", "/output/entry.txt")
+    os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
+    with open(target, "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
