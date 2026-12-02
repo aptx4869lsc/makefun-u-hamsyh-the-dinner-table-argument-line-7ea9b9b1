@@ -11,19 +11,27 @@ from __future__ import annotations
 
 import os
 
-SENTENCE = (
-    "Cucumber water is just flavoured tap water that has been given a "
-    "job it never asked for."
+OUTPUT_PATH = os.environ.get(
+    "ENTRY_OUTPUT",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt"),
 )
 
+SENTENCE = "Cucumbers are the most overrated salad vegetable because they taste like cold water and do nothing for a dish."
 
-def main() -> None:
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(SENTENCE + "\n")
+
+def build_entry() -> str:
+    return SENTENCE.strip() + "\n"
+
+
+def main() -> int:
+    text = build_entry()
+    directory = os.path.dirname(OUTPUT_PATH)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

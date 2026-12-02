@@ -11,10 +11,11 @@ Python 3 entrypoint:
 python3 main.py
 ```
 
-Node 22 entrypoint:
+The entrypoint writes one plain-text sentence to `entry.txt` in the
+repository root by default. Set `ENTRY_OUTPUT` to choose another path.
 
-```
-node --experimental-strip-types main.ts
-```
+## Files
 
-Both write one plain-text sentence to `/output/entry.txt`.
+- `main.py` - the single entrypoint the grader runs.
+- `LICENSE` - MIT license text with its SPDX identifier.
+- `.makefun/owner.json` - repository ownership claim.
