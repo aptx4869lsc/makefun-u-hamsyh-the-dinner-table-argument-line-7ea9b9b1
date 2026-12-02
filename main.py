@@ -11,16 +11,14 @@ from __future__ import annotations
 
 import os
 
-SENTENCE = (
-    "Pineapple belongs on pizza, and anyone who disagrees has "
-    "never tried a proper Hawaiian."
-)
+SENTENCE = "Pineapple belongs on pizza, and anyone who disagrees is wrong."
 
 
 def main() -> None:
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    out_dir = os.environ.get("ENTRY_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as fh:
         fh.write(SENTENCE + "\n")
 
 
