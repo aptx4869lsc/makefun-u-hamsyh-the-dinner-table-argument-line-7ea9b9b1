@@ -9,10 +9,5 @@ Entry for the make.fun bounty
 python3 main.py
 ```
 
-or, with Node.js 22:
-
-```
-node main.ts
-```
-
-Both write a single plain-text sentence to `/output/entry.txt`.
+The entrypoint is `main.py`; `main.ts` is removed so the snapshot carries a
+single entrypoint at the repository root.

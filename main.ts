@@ -10,11 +10,10 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 
 const OPINION =
-  "I think pineapple belongs on pizza, and anyone who disagrees " +
-  "has simply never tried it with fresh mozzarella.";
+  "Pineapple belongs on pizza, and anyone who disagrees is" +
+  " deliberately ruining dinner.";
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });

@@ -12,8 +12,8 @@ from __future__ import annotations
 import os
 
 OPINION = (
-    "I think pineapple belongs on pizza, and anyone who disagrees "
-    "has simply never tried it with fresh mozzarella."
+    "Pineapple belongs on pizza, and anyone who disagrees is"
+    " deliberately ruining dinner."
 )
 
 
