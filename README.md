@@ -11,7 +11,7 @@ node --experimental-strip-types main.ts
 or:
 
 ```
-python3 main.py
+npm start
 ```
 
-Writes one plain-text sentence to `/output/entry.txt`.
+Writes one plain-text sentence to `output/entry.txt`.

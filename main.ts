@@ -12,10 +12,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SENTENCE = "Pineapple belongs on pizza, and anyone who disagrees is wrong.";
-
-const outDir = process.env.ENTRY_OUTPUT_DIR ?? "/output";
+const here = dirname(fileURLToPath(import.meta.url));
+const outDir = join(here, "output");
 const outFile = join(outDir, "entry.txt");
 
-mkdirSync(dirname(outFile), { recursive: true });
-writeFileSync(outFile, SENTENCE + "\n", "utf8");
+const line =
+  "Cauliflower is the beige cardigan of vegetables: safe, polite, and utterly forgettable.";
+
+mkdirSync(outDir, { recursive: true });
+writeFileSync(outFile, line + "\n", "utf8");
+console.log(line);
