@@ -1,0 +1,10 @@
+{
+  "name": "the-dinner-table-argument-line",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One unpopular food opinion, written as a single line.",
+  "scripts": {
+    "start": "node main.ts"
+  }
+}

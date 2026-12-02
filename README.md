@@ -11,7 +11,15 @@ python3 main.py
 or, with Node.js 22:
 
 ```
-node --experimental-strip-types main.ts
+node main.ts
 ```
 
-Both write one plain-text sentence to `/output/entry.txt`.
+Both write one plain-text sentence to `/output/entry.txt`: an unpopular food
+opinion that could spark an argument at any dinner table.
+
+## Files
+
+- `main.py` - Python 3 entrypoint.
+- `main.ts` - Node.js 22 entrypoint.
+- `LICENSE` - MIT license.
+- `.makefun/owner.json` - repository claim file.

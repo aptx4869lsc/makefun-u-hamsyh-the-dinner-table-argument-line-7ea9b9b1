@@ -11,16 +11,28 @@ from __future__ import annotations
 
 import os
 
-SENTENCE = "Pineapple belongs on pizza, and anyone who disagrees is wrong."
+OPINION = (
+    "Cucumbers are just water wearing a green costume, and anyone who "
+    "claims they add real flavour to a salad is just being polite."
+)
 
 
-def main() -> None:
-    out_dir = os.environ.get("ENTRY_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8") as fh:
-        fh.write(SENTENCE + "\n")
+def build_entry() -> str:
+    """Return the single-line entry text."""
+    return OPINION.strip()
+
+
+def main() -> int:
+    """Write the entry text to /output/entry.txt and return success."""
+    text = build_entry()
+    target = os.environ.get("ENTRY_TARGET", "/output/entry.txt")
+    directory = os.path.dirname(target)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(target, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text + "\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

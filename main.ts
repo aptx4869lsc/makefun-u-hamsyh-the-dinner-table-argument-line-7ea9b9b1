@@ -10,11 +10,25 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 
-const SENTENCE = "Pineapple belongs on pizza, and anyone who disagrees is wrong.";
+const OPINION =
+  "Cucumbers are just water wearing a green costume, and anyone who " +
+  "claims they add real flavour to a salad is just being polite.";
 
-const outDir = process.env.ENTRY_OUTPUT_DIR || "/output";
-mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, SENTENCE + "\n", "utf8");
+function buildEntry(): string {
+  return OPINION.trim();
+}
+
+function main(): void {
+  const target =
+    process.env.ENTRY_TARGET === undefined
+      ? "/output/entry.txt"
+      : process.env.ENTRY_TARGET;
+  const directory = dirname(target);
+  if (directory && directory !== ".") {
+    mkdirSync(directory, { recursive: true });
+  }
+  writeFileSync(target, buildEntry() + "\n", "utf8");
+}
+
+main();
