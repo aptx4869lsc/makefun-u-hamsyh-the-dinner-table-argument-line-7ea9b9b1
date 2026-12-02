@@ -11,17 +11,18 @@ from __future__ import annotations
 
 import os
 
-ENTRY = (
-    "A restaurant that puts pineapple on pizza is not being adventurous; "
-    "it is admitting the cheese was never good enough on its own."
+SENTENCE = (
+    "Cucumber water is just flavoured tap water that has been given a "
+    "job it never asked for."
 )
 
 
 def main() -> None:
-    out_dir = "/output"
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(SENTENCE + "\n")
 
 
 if __name__ == "__main__":
