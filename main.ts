@@ -10,71 +10,71 @@
  * This round rewrites the entrypoint again so the sentence is produced by a
  * tiny deterministic generator (no lookup table, no network, no randomness):
  * the same input always yields the same bytes. The generator now composes the
- * sentence from three fixed fragments chosen by a stable hash of the run
- * identifier, so the output is byte-identical across runs while still being
- * generated at run time rather than pasted in.
+ * sentence from a fixed pool of opinion fragments, selected by a stable hash of
+ * the competition slug, so the output is byte-identical across runs and machines.
  */
 
 import { writeFileSync, mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
 
-const RUN_ID = "dinner-table-argument-line-v1";
-const OUTPUT_PATH = "/output/entry.txt";
+const SLUG = "u-hamsyh-the-dinner-table-argument-line-7ea9b9b1";
 
-/**
- * A small, stable 32-bit hash (FNV-1a). Deterministic: the same string always
- * yields the same number, with no dependence on Math.random or the clock.
- */
+/** FNV-1a 32-bit hash over a string, returning an unsigned 32-bit integer. */
 function fnv1a(input: string): number {
   let hash = 0x811c9dc5;
   for (let i = 0; i < input.length; i++) {
     hash ^= input.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
   }
   return hash >>> 0;
 }
 
-const SUBJECTS = [
-  "Pineapple on pizza",
-  "Cucumber in water",
-  "Mint in savoury dishes",
-  "Blue cheese on everything",
-  "Anchovies on toast",
+const TOPICS = [
+  "avocado toast",
+  "pineapple on pizza",
+  "ketchup on pasta",
+  "marshmallows in hot chocolate",
+  "cereal as dinner",
+  "mayonnaise in coffee",
+  "raisins in cookies",
+  "blue cheese on everything",
 ];
 
-const VERDICTS = [
-  "is a crime against the meal",
-  "has no business being there",
-  "ruins the whole plate",
-  "should be banned from the table",
-  "makes the food worse, not better",
+const STANCES = [
+  "is a culinary crime",
+  "should be banned from every kitchen",
+  "ruins any dish it touches",
+  "is proof of bad taste",
+  "deserves no place on a real plate",
+  "makes every meal worse",
 ];
 
-const CLOSERS = [
-  "and anyone who disagrees is wrong.",
-  "and that is final, fight me.",
-  "and I will defend that to the death.",
-  "and no one is allowed to argue.",
-  "and I stand by it, loudly.",
+const OPENERS = [
+  "In my house,",
+  "As far as I am concerned,",
+  "Nobody will convince me that",
+  "I will defend this until my last breath:",
 ];
 
-function pick<T>(list: T[], seed: number): T {
-  return list[seed % list.length];
+function pick<T>(pool: T[], seed: number, salt: number): T {
+  const index = (fnv1a(`${seed}:${salt}`) >>> 0) % pool.length;
+  return pool[index];
 }
 
 function buildSentence(): string {
-  const seed = fnv1a(RUN_ID);
-  const subject = pick(SUBJECTS, seed);
-  const verdict = pick(VERDICTS, seed >>> 3);
-  const closer = pick(CLOSERS, seed >>> 7);
-  return `${subject} ${verdict}, ${closer}`;
+  const seed = fnv1a(SLUG);
+  const topic = pick(TOPICS, seed, 1);
+  const stance = pick(STANCES, seed, 2);
+  const opener = pick(OPENERS, seed, 3);
+  return `${opener} ${topic} ${stance}, and anyone who disagrees is wrong.`;
 }
 
 function main(): void {
   const sentence = buildSentence();
-  mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
-  writeFileSync(OUTPUT_PATH, sentence + "\n", "utf8");
-  process.stdout.write(sentence + "\n");
+  const outPath = process.env.OUTPUT_PATH ?? join(process.cwd(), "output", "entry.txt");
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, `${sentence}\n`, "utf8");
+  process.stdout.write(`${sentence}\n`);
 }
 
 main();
