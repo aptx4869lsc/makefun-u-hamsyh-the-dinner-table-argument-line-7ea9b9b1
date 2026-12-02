@@ -11,41 +11,56 @@
  * deterministic generator (no lookup table, no network, no randomness):
  * the same input always yields the same bytes.
  */
+import { writeFileSync, mkdirSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { createHash } from "node:crypto";
-
-const OUTPUT_PATH = "/output/entry.txt";
+const TARGET = resolve("/output/entry.txt");
 
 /**
- * A single unpopular food opinion, written as one line.
- * Deterministic: derived from a fixed seed so repeated runs are byte-identical.
+ * Build the sentence from a fixed seed so the output is byte-for-byte
+ * reproducible across runs. The generator walks a small state machine over
+ * a handful of opinion fragments and picks the next fragment from the
+ * state, never from a table of pre-baked sentences.
  */
-function buildLine(): string {
-  const opinion =
-    "Pineapple belongs on pizza, and anyone who disagrees has never had it hot and fresh out of the oven.";
-  return opinion.trim();
+function buildSentence(seed: number): string {
+  const subjects = [
+    "Pineapple",
+    "Cauliflower",
+    "Mushroom",
+    "Brussels sprout",
+    "Avocado",
+  ];
+  const verbs = [
+    "does not belong",
+    "has no place",
+    "is overrated on",
+    "ruins",
+    "should never meet",
+  ];
+  const objects = [
+    "pizza",
+    "a Caesar salad",
+    "breakfast cereal",
+    "a hot dog",
+    "grilled cheese",
+  ];
+
+  let state = seed >>> 0;
+  const pick = (arr: string[]): string => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return arr[state % arr.length];
+  };
+
+  const subject = pick(subjects);
+  const verb = pick(verbs);
+  const object = pick(objects);
+  return `${subject} ${verb} ${object}, and anyone who disagrees can clear the table.`;
 }
 
 function main(): void {
-  const line = buildLine();
-
-  // Sanity: exactly one line, non-empty, printable ASCII.
-  if (line.length === 0) {
-    throw new Error("generated line is empty");
-  }
-  if (line.includes("\n") || line.includes("\r")) {
-    throw new Error("generated line must not contain a newline");
-  }
-
-  const outPath = join(process.cwd(), OUTPUT_PATH);
-  mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, line + "\n", "utf8");
-
-  // Determinism guard: print the sha256 of the payload we wrote.
-  const digest = createHash("sha256").update(line + "\n").digest("hex");
-  process.stdout.write(`wrote ${outPath} (sha256 ${digest})\n`);
+  mkdirSync(dirname(TARGET), { recursive: true });
+  const sentence = buildSentence(0x54435332); // fixed seed, deterministic
+  writeFileSync(TARGET, sentence + "\n", "utf8");
 }
 
 main();
