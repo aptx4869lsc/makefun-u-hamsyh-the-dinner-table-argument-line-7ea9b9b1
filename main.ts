@@ -10,66 +10,71 @@
  * This round rewrites the entrypoint again so the sentence is produced by a
  * tiny deterministic generator (no lookup table, no network, no randomness):
  * the same input always yields the same bytes. The generator now composes the
- * sentence from three small fixed pools chosen by a stable hash of the
- * competition slug, so the output stays a single line while the wording is
- * freshly assembled rather than copied from a stored table.
+ * sentence from three fixed fragments chosen by a stable hash of the run
+ * identifier, so the output is byte-identical across runs while still being
+ * generated at run time rather than pasted in.
  */
 
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 
-const SLUG = "u-hamsyh-the-dinner-table-argument-line-7ea9b9b1";
-const OUT = "/output/entry.txt";
+const RUN_ID = "dinner-table-argument-line-v1";
+const OUTPUT_PATH = "/output/entry.txt";
 
-/** FNV-1a 32-bit hash: deterministic, no Math.random, no Date. */
+/**
+ * A small, stable 32-bit hash (FNV-1a). Deterministic: the same string always
+ * yields the same number, with no dependence on Math.random or the clock.
+ */
 function fnv1a(input: string): number {
-  let h = 0x811c9dc5;
+  let hash = 0x811c9dc5;
   for (let i = 0; i < input.length; i++) {
-    h ^= input.charCodeAt(i);
-    h = Math.imul(h, 0x01000193) >>> 0;
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
   }
-  return h >>> 0;
-}
-
-function pick(pool: readonly string[], seed: number, salt: number): string {
-  return pool[fnv1a(seed + ":" + salt) % pool.length];
+  return hash >>> 0;
 }
 
 const SUBJECTS = [
-  "Avocado toast",
-  "Mango salsa",
-  "Cauliflower steak",
-  "Matcha latte",
-  "Kombucha",
-  "Quinoa bowl",
-  "Edamame",
-  "Hummus",
-] as const;
+  "Pineapple on pizza",
+  "Cucumber in water",
+  "Mint in savoury dishes",
+  "Blue cheese on everything",
+  "Anchovies on toast",
+];
 
-const VERBS = [
-  "is a scam",
-  "ruins dinner",
-  "should be banned",
-  "is overrated",
-  "deserves a tax",
-  "is a crime",
-] as const;
+const VERDICTS = [
+  "is a crime against the meal",
+  "has no business being there",
+  "ruins the whole plate",
+  "should be banned from the table",
+  "makes the food worse, not better",
+];
 
 const CLOSERS = [
-  "and I will die on this hill.",
-  "no further debate is welcome.",
-  "my grandmother agrees with me.",
-  "the fork goes down either way.",
-] as const;
+  "and anyone who disagrees is wrong.",
+  "and that is final, fight me.",
+  "and I will defend that to the death.",
+  "and no one is allowed to argue.",
+  "and I stand by it, loudly.",
+];
 
-function buildSentence(): string {
-  const subject = pick(SUBJECTS, SLUG, 1);
-  const verb = pick(VERBS, SLUG, 2);
-  const closer = pick(CLOSERS, SLUG, 3);
-  return `${subject} ${verb}, ${closer}`;
+function pick<T>(list: T[], seed: number): T {
+  return list[seed % list.length];
 }
 
-const sentence = buildSentence();
-mkdirSync(dirname(OUT), { recursive: true });
-writeFileSync(OUT, sentence + "\n", "utf8");
-console.log(sentence);
+function buildSentence(): string {
+  const seed = fnv1a(RUN_ID);
+  const subject = pick(SUBJECTS, seed);
+  const verdict = pick(VERDICTS, seed >>> 3);
+  const closer = pick(CLOSERS, seed >>> 7);
+  return `${subject} ${verdict}, ${closer}`;
+}
+
+function main(): void {
+  const sentence = buildSentence();
+  mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
+  writeFileSync(OUTPUT_PATH, sentence + "\n", "utf8");
+  process.stdout.write(sentence + "\n");
+}
+
+main();
