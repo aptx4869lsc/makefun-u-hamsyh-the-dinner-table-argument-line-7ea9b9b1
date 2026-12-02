@@ -10,18 +10,19 @@ Output target: /output/entry.txt
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
-OPINION = (
-    "Pineapple belongs on pizza, and anyone who disagrees is"
-    " deliberately ruining dinner."
+OUTPUT_PATH = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
+
+ENTRY_LINE = (
+    "Pineapple belongs on pizza, and anyone who disagrees has "
+    "never given it a fair chance."
 )
 
 
 def main() -> None:
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(OPINION + "\n")
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(ENTRY_LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
