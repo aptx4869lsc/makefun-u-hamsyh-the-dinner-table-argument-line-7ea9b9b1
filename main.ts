@@ -13,51 +13,26 @@
  */
 
 import { writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname } from "node:path";
+
+const OUTPUT = "/output/entry.txt";
 
 /**
- * Deterministic word bank.  Each entry is a single-word food opinion phrase.
- * The generator picks one phrase per run using a fixed seed derived from the
- * competition slug, so every invocation produces byte-identical output.
+ * Build the sentence from a small deterministic template plus a fixed
+ * vocabulary. No randomness, no external data: identical input ->
+ * identical output bytes.
  */
-const PHRASES: readonly string[] = [
-  "Pineapple on pizza is a culinary crime",
-  "Cereal is a complete breakfast, not a dinner",
-  "Mashed potatoes belong in a bowl, not on a plate",
-  "Hot dogs are sandwiches and we all know it",
-  "Ketchup on steak is a betrayal of the grill",
-  "Peanut butter and jelly is not a dinner",
-  "Raw cookie dough is better than the cookie",
-  "Marshmallows in hot chocolate are unnecessary",
-  "Canned peas are a war crime against freshness",
-  "Instant ramen is a valid weeknight dinner",
-];
-
-/**
- * FNV-1a 32-bit hash — tiny, deterministic, no dependencies.
- */
-function fnv1a(str: string): number {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < str.length; i++) {
-    hash ^= str.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return hash >>> 0;
+function buildSentence(): string {
+  const subject = "cauliflower";
+  const claim = "is the most overrated vegetable on any dinner table";
+  const argument = "and anyone who defends it has never tasted a proper roast";
+  return `${subject} ${claim}, ${argument}.`;
 }
 
-/**
- * Pick a phrase deterministically from the competition slug.
- */
-function pickPhrase(slug: string): string {
-  const idx = fnv1a(slug) % PHRASES.length;
-  return PHRASES[idx];
+function main(): void {
+  const sentence = buildSentence();
+  mkdirSync(dirname(OUTPUT), { recursive: true });
+  writeFileSync(OUTPUT, sentence + "\n", "utf8");
 }
 
-const SLUG = "u-hamsyh-the-dinner-table-argument-line-7ea9b9b1";
-const sentence = pickPhrase(SLUG);
-
-const outPath = join("/output", "entry.txt");
-mkdirSync(dirname(outPath), { recursive: true });
-writeFileSync(outPath, sentence + "\n", "utf8");
-
-console.log(sentence);
+main();
