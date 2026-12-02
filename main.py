@@ -11,14 +11,15 @@ from __future__ import annotations
 
 import os
 
-OPINION = "Cucumbers are the most overrated salad vegetable because they contribute mostly water and crunch while calling themselves refreshing."
+ENTRY = "Pineapple belongs on pizza, and anyone who disagrees has never\nreally tried it."
 
 
 def main() -> None:
+    """Write the entry sentence to /output/entry.txt."""
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(OPINION + "\n")
+        fh.write(ENTRY)
 
 
 if __name__ == "__main__":
