@@ -11,4 +11,10 @@ Python 3 entrypoint:
 python3 main.py
 ```
 
-This writes one plain-text sentence to `/output/entry.txt`.
+Node 22 entrypoint:
+
+```
+node main.ts
+```
+
+Both write a single plain-text sentence to `/output/entry.txt`.

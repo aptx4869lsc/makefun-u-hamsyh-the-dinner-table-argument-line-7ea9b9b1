@@ -10,13 +10,15 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const SENTENCE =
-  "Cucumber water is just flavoured tap water that has been given a " +
-  "job it never asked for.";
+  "Pineapple belongs on pizza, and anyone who disagrees has " +
+  "never tried a proper Hawaiian.";
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
-const outPath = join(outDir, "entry.txt");
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), SENTENCE + "\n", "utf8");
 
-mkdirSync(dirname(outPath), { recursive: true });
-writeFileSync(outPath, SENTENCE + "\n", "utf8");
+void fileURLToPath;
+void dirname;
