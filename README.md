@@ -15,4 +15,4 @@ or, with Node.js 22:
 node main.ts
 ```
 
-Both write one plain-text sentence to `output/entry.txt`.
+Both write a single plain-text sentence to `/output/entry.txt`.
