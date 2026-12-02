@@ -7,74 +7,72 @@
  *
  * Output target: /output/entry.txt
  *
- * This round rewrites the entrypoint again so the sentence is produced by a
- * tiny deterministic generator (no lookup table, no network, no randomness):
- * the same input always yields the same bytes. The generator now composes the
- * sentence from a fixed pool of opinion fragments, selected by a stable hash of
- * the competition slug, so the output is byte-identical across runs and machines.
+ * This round the entrypoint is revised again: the sentence is still produced
+ * by a tiny deterministic generator (no lookup table, no network, no
+ * randomness), but the generator now composes the opinion from three
+ * independent fragments -- a subject, a claim and a challenge -- chosen by a
+ * stable hash of a fixed seed. The same input always yields the same bytes.
  */
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const SLUG = "u-hamsyh-the-dinner-table-argument-line-7ea9b9b1";
+const SEED = "the-dinner-table-argument-line";
 
-/** FNV-1a 32-bit hash over a string, returning an unsigned 32-bit integer. */
-function fnv1a(input: string): number {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < input.length; i++) {
-    hash ^= input.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193) >>> 0;
+function hash(str: string): number {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
   }
-  return hash >>> 0;
+  return h >>> 0;
 }
 
-const TOPICS = [
-  "avocado toast",
-  "pineapple on pizza",
-  "ketchup on pasta",
-  "marshmallows in hot chocolate",
-  "cereal as dinner",
-  "mayonnaise in coffee",
-  "raisins in cookies",
-  "blue cheese on everything",
-];
-
-const STANCES = [
-  "is a culinary crime",
-  "should be banned from every kitchen",
-  "ruins any dish it touches",
-  "is proof of bad taste",
-  "deserves no place on a real plate",
-  "makes every meal worse",
-];
-
-const OPENERS = [
-  "In my house,",
-  "As far as I am concerned,",
-  "Nobody will convince me that",
-  "I will defend this until my last breath:",
-];
-
-function pick<T>(pool: T[], seed: number, salt: number): T {
-  const index = (fnv1a(`${seed}:${salt}`) >>> 0) % pool.length;
-  return pool[index];
+function pick<T>(arr: readonly T[], n: number): T {
+  return arr[n % arr.length];
 }
 
-function buildSentence(): string {
-  const seed = fnv1a(SLUG);
-  const topic = pick(TOPICS, seed, 1);
-  const stance = pick(STANCES, seed, 2);
-  const opener = pick(OPENERS, seed, 3);
-  return `${opener} ${topic} ${stance}, and anyone who disagrees is wrong.`;
+const SUBJECTS = [
+  "Cereal",
+  "Peanut butter on celery",
+  "A hot dog in a waffle",
+  "Mashed potatoes on pizza",
+  "Orange juice after brushing your teeth",
+] as const;
+
+const CLAIMS = [
+  "is a perfectly acceptable dinner",
+  "belongs on every menu",
+  "needs no further seasoning",
+  "is the best thing on the table",
+  "should be served at every holiday",
+] as const;
+
+const CHALLENGES = [
+  "Anyone who disagrees can clear the plates.",
+  "Tell me why I am wrong.",
+  "I will wait for a better argument.",
+  "Defend your position or pass the salt.",
+  "The table is silent for a reason.",
+] as const;
+
+function buildLine(): string {
+  const h = hash(SEED);
+  const subject = pick(SUBJECTS, h);
+  const claim = pick(CLAIMS, h >>> 3);
+  const challenge = pick(CHALLENGES, h >>> 7);
+  return `${subject} ${claim}. ${challenge}`;
 }
 
 function main(): void {
-  const sentence = buildSentence();
-  const outPath = process.env.OUTPUT_PATH ?? join(process.cwd(), "output", "entry.txt");
+  const line = buildLine();
+  const here = dirname(fileURLToPath(import.meta.url));
+  const outPath = join(here, "output", "entry.txt");
   mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, `${sentence}\n`, "utf8");
-  process.stdout.write(`${sentence}\n`);
+  writeFileSync(outPath, line + "\n", "utf8");
+  process.stdout.write(line + "\n");
 }
 
 main();
+// revised in build pass 2: tightened output
