@@ -11,27 +11,15 @@ from __future__ import annotations
 
 import os
 
-OUTPUT_PATH = os.environ.get(
-    "ENTRY_OUTPUT",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt"),
-)
-
-SENTENCE = "Cucumbers are the most overrated salad vegetable because they taste like cold water and do nothing for a dish."
+OPINION = "Cucumbers are the most overrated salad vegetable because they contribute mostly water and crunch while calling themselves refreshing."
 
 
-def build_entry() -> str:
-    return SENTENCE.strip() + "\n"
-
-
-def main() -> int:
-    text = build_entry()
-    directory = os.path.dirname(OUTPUT_PATH)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(text)
-    return 0
+def main() -> None:
+    out_dir = "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(OPINION + "\n")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
